@@ -171,3 +171,18 @@ footer{background:#0e172c;color:#9aa4ba;font-size:14px;padding:22px 0}
 .feature-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:stretch}
 .feature .cert img{height:340px}
 @media (max-width:720px){.feature-grid{grid-template-columns:1fr}.feature .cert img{height:auto;max-height:420px}}
+
+/* subtle motion */
+.btn,.btn-sm{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
+.btn:hover,.btn-sm:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,33,61,.14)}
+.card,.cert{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.card:hover,.cert:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(20,33,61,.12)}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero-in>*,.story-hero .wrap>*{animation:riseIn .7s ease both}
+.hero-in>*:nth-child(2),.story-hero .wrap>*:nth-child(2){animation-delay:.08s}
+.story-hero .wrap>*:nth-child(3){animation-delay:.14s}
+.story-hero .wrap>*:nth-child(4){animation-delay:.2s}
+.story-hero .wrap>*:nth-child(5){animation-delay:.26s}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}.btn:hover,.btn-sm:hover,.card:hover,.cert:hover{transform:none}}
