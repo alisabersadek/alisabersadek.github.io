@@ -21,6 +21,7 @@
       <a href="#work">Work</a>
       <a href="#credentials">Credentials</a>
       <a href="#certificates">Certificates</a>
+      <a class="story-link" href="my-story.html">My Story</a>
       <a class="btn-sm" href="#contact">Contact</a>
     </nav>
   </div>
@@ -71,6 +72,16 @@
 <style>
 .role-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 4px}
 .role-photos.wide{margin:28px 0 0}
+.role-photos.single{grid-template-columns:minmax(0,360px)}
+.top nav a.story-link,header nav a.story-link{display:inline}
+section#move .move{display:block;max-width:900px;margin:36px auto 0;text-align:center}
+section#move .move-text{max-width:720px;margin:0 auto}
+section#move .cta{justify-content:center}
+section#move .deep{text-align:center}
+section#move .move-photos{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px;text-align:center}
+section#move .move-photos img{height:440px;object-fit:contain;background:#f6f4ef}
+section#move .move-photos img.pos-dsv{height:440px;max-height:none}
+@media (max-width:720px){section#move .move-photos{grid-template-columns:1fr}section#move .move-photos img,section#move .move-photos img.pos-dsv{height:300px}}
 .role-photos .cert.shot img{height:200px}
 @media (max-width:720px){.role-photos,.role-photos.wide{grid-template-columns:repeat(2,1fr)}.role-photos .cert.shot img{height:170px}}
 </style>
@@ -91,10 +102,9 @@
             <li>Keep sites aligned with GxP and with ISO 9001, 14001, 45001, 22000 and 28000.</li>
             <li>Member of the risk and control committee.</li>
           </ul>
-        <div class="role-photos ">
-          <button type="button" class="cert shot" data-src="training/43-dpworld-lanyard.jpg" data-title="DP World"><img src="training/43-dpworld-lanyard.jpg" alt="DP World" loading="lazy" width="960" height="1200"><span>DP World</span></button>
+        <div class="role-photos single">
           <button type="button" class="cert shot" data-src="training/45-dpworld-purple.jpg" data-title="DP World"><img src="training/45-dpworld-purple.jpg" alt="DP World" loading="lazy" width="1200" height="960"><span>DP World</span></button>
-          <button type="button" class="cert shot" data-src="training/46-dpworld-white.jpg" data-title="DP World"><img src="training/46-dpworld-white.jpg" alt="DP World" loading="lazy" width="900" height="1200"><span>DP World</span></button>
+          
         </div>
         </div>
       </li>
