@@ -364,5 +364,15 @@ section#training .train-text{max-width:720px;margin:32px auto 0;text-align:cente
 document.querySelectorAll('.cert').forEach(function(b){b.addEventListener('click',function(){i.src=b.dataset.src;i.alt=b.dataset.title;c.textContent=b.dataset.title;d.showModal();});});
 d.addEventListener('click',function(e){if(e.target===d)d.close();});})();
 </script>
+<script>
+(function(){try{
+if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var sel='.section .wrap > *, .card, .feature-grid > *, .certs > *, .story-in > *, .move-story > *, .story-cta .wrap > *';
+var all=[].slice.call(document.querySelectorAll(sel));
+var els=all.filter(function(e){return !e.querySelector('iframe')&&!all.some(function(o){return o!==e&&e.contains(o)})});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;var e=x.target;io.unobserve(e);e.classList.add('in');setTimeout(function(){e.classList.remove('rv','in');e.style.transitionDelay=''},900)})},{threshold:0.06,rootMargin:'0px 0px -5% 0px'});
+els.forEach(function(e,i){var p=e.parentNode,k=[].indexOf.call(p.children,e);e.style.transitionDelay=((k%3)*70)+'ms';e.classList.add('rv');io.observe(e)});
+}catch(err){document.querySelectorAll('.rv').forEach(function(e){e.classList.remove('rv')})}})();
+</script>
 </body>
 </html>
